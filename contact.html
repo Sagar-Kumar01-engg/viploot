@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — VIP LOOT STORE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:       #0a0a0f;
+      --bg2:      #111118;
+      --surface:  #16161f;
+      --surface2: #1e1e2a;
+      --border:   rgba(255,255,255,0.07);
+      --accent:   #ff6b35;
+      --accent2:  #ff3d77;
+      --gold:     #f0c060;
+      --green:    #4ade80;
+      --text:     #f0eee8;
+      --muted:    #888899;
+      --gradient: linear-gradient(135deg, #ff6b35, #ff3d77);
+      --gradient2:linear-gradient(135deg, #f0c060, #ff6b35);
+      --radius:   16px;
+      --tr:       0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; min-height: 100vh; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    /* LOADER */
+    #loader {
+      position: fixed; inset: 0; background: var(--bg); z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-logo {
+      font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; letter-spacing: 0.15em;
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .loader-bar { width: 200px; height: 2px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+    .loader-fill { height: 100%; background: var(--gradient); border-radius: 2px; animation: loadFill 1.4s ease forwards; }
+    @keyframes loadFill { from{width:0} to{width:100%} }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 5%; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(10,10,15,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; letter-spacing: 0.12em;
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a { font-size: 0.875rem; font-weight: 500; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; transition: color var(--tr); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--accent); }
+    #cart-btn {
+      width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+      background: var(--surface); border-radius: 50%; border: 1px solid var(--border); transition: var(--tr);
+    }
+    #cart-btn:hover { background: var(--surface2); border-color: var(--accent); }
+    #cart-btn svg { width: 20px; height: 20px; stroke: var(--text); fill: none; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; }
+    .mobile-nav {
+      display: none; position: fixed; top: 72px; left: 0; right: 0;
+      background: var(--bg2); border-bottom: 1px solid var(--border);
+      padding: 20px 5%; flex-direction: column; gap: 20px; z-index: 99;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-size: 1rem; font-weight: 500; color: var(--muted); text-transform: uppercase; }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+
+    /* PAGE HEADER */
+    .page-header { padding: 140px 5% 80px; position: relative; overflow: hidden; text-align: center; }
+    .page-header::before {
+      content: ''; position: absolute; top: -20%; right: -10%; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,107,53,0.15) 0%, transparent 65%); border-radius: 50%; pointer-events: none;
+    }
+    .page-header::after {
+      content: ''; position: absolute; bottom: -20%; left: -10%; width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,61,119,0.12) 0%, transparent 65%); border-radius: 50%; pointer-events: none;
+    }
+    .grid-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .page-header-inner { position: relative; z-index: 1; opacity: 0; transform: translateY(28px); animation: fadeUp 0.8s 1.6s ease forwards; }
+    .page-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .page-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 20px; }
+    .page-title em { font-style: italic; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .page-subtitle { font-size: 1rem; color: var(--muted); max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+    /* CONTACT SECTION */
+    .contact-section {
+      padding: 0 5% 100px;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    /* INFO PANEL */
+    .contact-info { display: flex; flex-direction: column; gap: 24px; opacity: 0; transform: translateX(-24px); animation: fadeRight 0.8s 1.9s ease forwards; }
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px 22px;
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: border-color var(--tr), transform var(--tr), box-shadow var(--tr);
+    }
+    .info-card:hover { border-color: rgba(255,107,53,0.3); transform: translateY(-3px); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+    .info-icon {
+      width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px;
+      background: rgba(255,107,53,0.12); border: 1px solid rgba(255,107,53,0.22);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .info-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; }
+    .info-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .info-value { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .info-sub { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-top: 10px; }
+    .hours-row { display: flex; justify-content: space-between; font-size: 0.82rem; gap: 8px; }
+    .hours-row span:first-child { color: var(--muted); }
+    .hours-row span:last-child { font-weight: 600; color: var(--text); }
+    .social-row { display: flex; gap: 10px; margin-top: 12px; }
+    .social-link {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; transition: var(--tr);
+    }
+    .social-link:hover { background: rgba(255,107,53,0.15); border-color: rgba(255,107,53,0.35); }
+    .social-link svg { width: 17px; height: 17px; fill: var(--muted); transition: fill var(--tr); }
+    .social-link:hover svg { fill: var(--accent); }
+
+    /* FORM CARD */
+    .contact-form-wrap { opacity: 0; transform: translateX(24px); animation: fadeLeft 0.8s 1.9s ease forwards; }
+    .form-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 48px 44px; position: relative; overflow: hidden;
+    }
+    .form-card::before {
+      content: ''; position: absolute; top: -80px; right: -80px; width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(255,107,53,0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none;
+    }
+    .form-header { margin-bottom: 32px; }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; margin-bottom: 8px; line-height: 1.2; }
+    .form-sub { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* Fields */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .field-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .field-input-wrap { position: relative; }
+    .field-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .field-icon svg { width: 17px; height: 17px; stroke: var(--muted); fill: none; transition: stroke var(--tr); }
+    .field input, .field textarea {
+      width: 100%; padding: 14px 16px 14px 44px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 12px; color: var(--text); font-family: inherit; font-size: 0.9rem;
+      transition: border-color var(--tr), box-shadow var(--tr); resize: none;
+    }
+    .field textarea { min-height: 130px; padding: 14px 16px 14px 44px; }
+    .field input::placeholder, .field textarea::placeholder { color: rgba(136,136,153,0.5); }
+    .field input:focus, .field textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,107,53,0.15);
+    }
+    .field .field-input-wrap:focus-within .field-icon svg { stroke: var(--accent); }
+
+    /* Validation states */
+    .field input.invalid, .field textarea.invalid { border-color: var(--accent2) !important; box-shadow: 0 0 0 3px rgba(255,61,119,0.12) !important; }
+    .field input.valid, .field textarea.valid { border-color: rgba(74,222,128,0.5) !important; }
+    .field-error { font-size: 0.72rem; color: var(--accent2); display: none; margin-top: -4px; }
+    .field-error.show { display: block; }
+
+    .field-footer { display: flex; justify-content: flex-end; }
+    .char-count { font-size: 0.75rem; color: var(--muted); }
+    .char-count.near { color: var(--gold); }
+    .char-count.over { color: var(--accent2); }
+
+    /* Stars */
+    .star-rating { display: flex; gap: 6px; }
+    .star { font-size: 1.4rem; cursor: pointer; color: var(--surface2); transition: color var(--tr), transform var(--tr); filter: grayscale(1); }
+    .star.lit { color: var(--gold); filter: grayscale(0); }
+    .star:hover { transform: scale(1.25); }
+
+    /* Submit button */
+    .submit-btn {
+      width: 100%; padding: 17px; background: var(--gradient); border-radius: 14px;
+      font-size: 0.95rem; font-weight: 700; letter-spacing: 0.06em; color: #fff;
+      transition: var(--tr); box-shadow: 0 8px 28px rgba(255,107,53,0.3);
+      display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px;
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(255,107,53,0.45); }
+    .submit-btn:disabled { opacity: 0.6; pointer-events: none; }
+    .submit-btn svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; transition: transform var(--tr); }
+    .submit-btn:hover svg { transform: translateX(4px); }
+    .submit-btn .btn-label { display: flex; align-items: center; gap: 10px; }
+    .submit-btn .spinner-wrap { display: none; align-items: center; gap: 10px; }
+    .submit-btn.loading .btn-label { display: none; }
+    .submit-btn.loading .spinner-wrap { display: flex; }
+    .spinner {
+      width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.35);
+      border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Error notice */
+    .send-error {
+      display: none; align-items: flex-start; gap: 10px;
+      padding: 14px 16px; background: rgba(255,61,119,0.08);
+      border: 1px solid rgba(255,61,119,0.25); border-radius: 12px;
+      font-size: 0.82rem; color: var(--muted); line-height: 1.6; margin-top: 12px;
+    }
+    .send-error.show { display: flex; }
+    .send-error svg { width: 16px; height: 16px; stroke: var(--accent2); fill: none; flex-shrink: 0; margin-top: 2px; }
+
+    /* SUCCESS */
+    .success-screen {
+      display: none; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; gap: 20px; padding: 60px 20px; min-height: 420px;
+    }
+    .form-card.submitted .form-header,
+    .form-card.submitted form { display: none; }
+    .form-card.submitted .success-screen { display: flex; animation: fadeUp 0.6s ease; }
+    .success-circle {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(74,222,128,0.12); border: 2px solid rgba(74,222,128,0.3);
+      display: flex; align-items: center; justify-content: center;
+      animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes popIn { from{transform:scale(0)} to{transform:scale(1)} }
+    .success-circle svg { width: 36px; height: 36px; stroke: #4ade80; fill: none; stroke-width: 2.5; }
+    .success-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; }
+    .success-msg { font-size: 0.9rem; color: var(--muted); line-height: 1.7; max-width: 320px; }
+    .success-back {
+      padding: 12px 28px; border-radius: 50px; border: 1px solid var(--border);
+      background: var(--surface2); font-size: 0.85rem; font-weight: 600; color: var(--text); transition: var(--tr);
+    }
+    .success-back:hover { border-color: rgba(255,255,255,0.25); }
+
+    /* FOOTER */
+    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 32px 5%; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
+
+    /* TOAST */
+    #toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 50px;
+      padding: 12px 24px; font-size: 0.85rem; font-weight: 500; color: var(--text);
+      z-index: 500; display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+    #toast .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp    { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeRight { from{opacity:0;transform:translateX(-24px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes fadeLeft  { from{opacity:0;transform:translateX(24px)} to{opacity:1;transform:translateX(0)} }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .contact-section { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-logo">VIP LOOT</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">VIP LOOT</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="product.html">Products</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <!-- <div class="nav-right">
+      <a href="shop.html" id="cart-btn" title="Back to Shop">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      </a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div> -->
+  </nav>
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="shop.html">Home</a>
+    <a href="product.html">Products</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="grid-overlay"></div>
+    <div class="page-header-inner">
+      <div class="page-tag">Get In Touch</div>
+      <h1 class="page-title">We'd love to<br/><em>hear from you</em></h1>
+      <p class="page-subtitle">Have a question or just want to say hello? Our team responds within 24 hours.</p>
+    </div>
+  </header>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+
+    <!-- LEFT: Info -->
+    <div class="contact-info">
+
+      <div class="info-card">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-value">shykick08@gmail.com</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        </div>
+        <div>
+          <div class="info-label">Phone</div>
+          <div class="info-value">+91 9341251265</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="info-label">Business Hours</div>
+          <div class="hours-grid">
+            <div class="hours-row"><span>Mon – Fri</span><span>9am – 6pm</span></div>
+            <div class="hours-row"><span>Saturday</span><span>10am – 4pm</span></div>
+            <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+            <div class="hours-row"><span>Holidays</span><span>Varies</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </div>
+        <div style="flex:1">
+          <div class="info-label">Follow Us</div>
+          <div class="info-sub" style="margin-bottom:0">Stay updated with new drops and promos</div>
+          <div class="social-row">
+            <a href="https://www.instagram.com/loot_gallaxy?igsh=MXZucDdvdmdranBqbA==" class="social-link" title="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            
+            <a href="https://t.me/LootGalaxy360" class="social-link" title="Telegram">
+  <svg viewBox="0 0 24 24">
+    <path d="M9.999 15.5l-.4 5.6c.6 0 .9-.3 1.2-.6l2.9-2.8 6 4.4c1.1.6 1.9.3 2.2-1l3.9-18.3c.4-1.6-.6-2.3-1.7-1.9L1.7 9.3c-1.6.6-1.6 1.5-.3 1.9l5.9 1.8 13.7-8.6c.6-.4 1.2-.2.7.2z"/>
+  </svg>
+</a>
+
+            <a href="https://www.facebook.com/share/1HxfjnKnhe/" class="social-link" title="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="contact-form-wrap">
+      <div class="form-card" id="form-card">
+
+        <div class="form-header">
+          <h2 class="form-title">Send us a message</h2>
+          <p class="form-sub">Fill in the details below and we'll get back to you as soon as possible — usually within one business day.</p>
+        </div>
+
+        <form id="contact-form" novalidate>
+
+          <!-- Anti-spam honeypot -->
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <div class="form-row">
+            <div class="field">
+              <label class="field-label" for="firstName">First Name *</label>
+              <div class="field-input-wrap">
+                <input type="text" id="firstName" name="first_name" placeholder="Jane" autocomplete="given-name" />
+                <span class="field-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              </div>
+              <span class="field-error" id="err-firstName">Please enter your first name.</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="lastName">Last Name *</label>
+              <div class="field-input-wrap">
+                <input type="text" id="lastName" name="last_name" placeholder="Doe" autocomplete="family-name" />
+                <span class="field-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              </div>
+              <span class="field-error" id="err-lastName">Please enter your last name.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label class="field-label" for="email">Email *</label>
+              <div class="field-input-wrap">
+                <input type="email" id="email" name="email" placeholder="jane@example.com" autocomplete="email" />
+                <span class="field-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+              </div>
+              <span class="field-error" id="err-email">Please enter a valid email address.</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="phone">Phone</label>
+              <div class="field-input-wrap">
+                <input type="tel" id="phone" name="phone" placeholder="+91 (000) 000-0000" autocomplete="tel" />
+                <span class="field-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="message">Message *</label>
+            <div class="field-input-wrap">
+              <textarea id="message" name="message" placeholder="Tell us what's on your mind…" maxlength="500"></textarea>
+              <span class="field-icon" style="top:18px;transform:none"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
+            </div>
+            <div class="field-footer"><span class="char-count" id="char-count">0 / 500</span></div>
+            <span class="field-error" id="err-message">Please write a message.</span>
+          </div>
+
+          <!-- Star rating — passed as hidden field
+          <input type="hidden" id="rating-val" name="experience_rating" value="Not rated" />
+          <div class="field" style="margin-bottom:28px">
+            <label class="field-label">Rate your experience with us</label>
+            <div class="star-rating" id="star-rating">
+              <span class="star" data-val="1">★</span>
+              <span class="star" data-val="2">★</span>
+              <span class="star" data-val="3">★</span>
+              <span class="star" data-val="4">★</span>
+              <span class="star" data-val="5">★</span>
+            </div>
+          </div> -->
+
+          <!-- Send error notice -->
+          <div class="send-error" id="send-error">
+            <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Something went wrong. Please check your connection and try again, or email us directly at <strong>shykick08@gmail.com</strong>.</span>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submit-btn">
+            <span class="btn-label">
+              Send Message
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+            </span>
+            <span class="spinner-wrap">
+              <span class="spinner"></span>
+              Sending…
+            </span>
+          </button>
+        </form>
+
+        <!-- Success screen -->
+        <div class="success-screen" id="success-screen">
+          <div class="success-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3 class="success-title">Message Sent! 🎉</h3>
+          <p class="success-msg">Thank you for reaching out. Our team will reply to <strong id="success-email"></strong> within 24 hours.</p>
+          <button class="success-back" onclick="resetForm()">← Send Another Message</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-bottom">
+      <span>© 2025 VIP Loot. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast"><span class="dot" id="toast-dot"></span><span id="toast-msg"></span></div>
+
+  <script>
+    /* ================================================================
+       WEB3FORMS KEY — already configured for shykick08@gmail.com
+    ================================================================ */
+    const W3F_KEY = 'e232286b-48c2-4a05-935a-76c38548f272';
+
+    /* ---- Loader ---- */
+    window.addEventListener('load', () =>
+      setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1500)
+    );
+
+    /* ---- Mobile nav ---- */
+    document.getElementById('hamburger').addEventListener('click', () =>
+      document.getElementById('mobile-nav').classList.toggle('open')
+    );
+
+    /* ---- Character counter ---- */
+    const msgArea   = document.getElementById('message');
+    const charCount = document.getElementById('char-count');
+    msgArea.addEventListener('input', () => {
+      const len = msgArea.value.length;
+      charCount.textContent = `${len} / 500`;
+      charCount.className = 'char-count' + (len >= 500 ? ' over' : len > 450 ? ' near' : '');
+    });
+
+    /* ---- Star rating ---- */
+    let rating = 0;
+    document.querySelectorAll('.star').forEach(star => {
+      star.addEventListener('click', () => {
+        rating = parseInt(star.dataset.val);
+        document.getElementById('rating-val').value = `${rating} / 5 stars`;
+        updateStars(rating);
+      });
+      star.addEventListener('mouseenter', () => updateStars(parseInt(star.dataset.val)));
+    });
+    document.getElementById('star-rating').addEventListener('mouseleave', () => updateStars(rating));
+    function updateStars(val) {
+      document.querySelectorAll('.star').forEach(s =>
+        s.classList.toggle('lit', parseInt(s.dataset.val) <= val)
+      );
+    }
+
+    /* ---- Field validation helpers ---- */
+    function setField(id, valid, errId) {
+      const el = document.getElementById(id);
+      el.classList.toggle('valid', valid);
+      el.classList.toggle('invalid', !valid);
+      if (errId) document.getElementById(errId).classList.toggle('show', !valid);
+      return valid;
+    }
+
+    function validateAll() {
+      let ok = true;
+      if (!setField('firstName', document.getElementById('firstName').value.trim().length > 0, 'err-firstName')) ok = false;
+      if (!setField('lastName',  document.getElementById('lastName').value.trim().length > 0,  'err-lastName'))  ok = false;
+      if (!setField('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim()), 'err-email')) ok = false;
+      if (!setField('message', document.getElementById('message').value.trim().length > 0, 'err-message')) ok = false;
+      return ok;
+    }
+
+    /* Live blur validation */
+    ['firstName','lastName','email','message'].forEach(id => {
+      document.getElementById(id).addEventListener('blur', () => {
+        const val = document.getElementById(id).value.trim();
+        const valid = id === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) : val.length > 0;
+        const errMap = { firstName:'err-firstName', lastName:'err-lastName', email:'err-email', message:'err-message' };
+        setField(id, valid, errMap[id]);
+      });
+    });
+
+    /* ---- FORM SUBMIT → Web3Forms fetch API ---- */
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('send-error').classList.remove('show');
+
+      if (!validateAll()) {
+        showToast('Please fix the highlighted fields.', '#ff3d77');
+        return;
+      }
+
+      const btn = document.getElementById('submit-btn');
+      btn.classList.add('loading');
+      btn.disabled = true;
+
+      const payload = {
+        access_key: W3F_KEY,
+
+        /* Email subject line */
+        subject: 'VIP Loot — New Contact Form Submission',
+        from_name: 'VIP Loot Contact Form',
+
+        /* Customer data — these become labeled rows in your email */
+        'Full Name':          `${document.getElementById('firstName').value.trim()} ${document.getElementById('lastName').value.trim()}`,
+        'Email':               document.getElementById('email').value.trim(),
+        'Phone':               document.getElementById('phone').value.trim() || '—',
+        'Message':             document.getElementById('message').value.trim(),
+        'Experience Rating':   document.getElementById('rating-val').value,
+        'Submitted At':        new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+      };
+
+      try {
+        const res  = await fetch('https://api.web3forms.com/submit', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body:    JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          document.getElementById('success-email').textContent =
+            document.getElementById('email').value.trim();
+          document.getElementById('form-card').classList.add('submitted');
+          showToast('Message sent successfully! ✓', '#4ade80');
+        } else {
+          throw new Error(data.message || 'API returned failure');
+        }
+      } catch (err) {
+        console.error('Web3Forms error:', err);
+        document.getElementById('send-error').classList.add('show');
+        showToast('Failed to send. Please try again.', '#ff3d77');
+      } finally {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+      }
+    });
+
+    /* ---- Reset ---- */
+    function resetForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('form-card').classList.remove('submitted');
+      charCount.textContent = '0 / 500';
+      rating = 0;
+      document.getElementById('rating-val').value = 'Not rated';
+      updateStars(0);
+      ['firstName','lastName','email','message'].forEach(id => {
+        document.getElementById(id).classList.remove('valid','invalid');
+      });
+      document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
+      document.getElementById('send-error').classList.remove('show');
+      document.getElementById('submit-btn').disabled = false;
+    }
+
+    /* ---- Toast ---- */
+    let toastTimer;
+    function showToast(msg, color = '#4ade80') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-dot').style.cssText = `background:${color};box-shadow:0 0 6px ${color}`;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+  </script>
+</body>
+</html>
